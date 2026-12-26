@@ -34,7 +34,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #8d5d10}:focus-visibl
  <div id="game"><canvas id="c" tabindex="0"></canvas><button id="open" class="off">Chỉnh</button><div id="load"><h1>Đang tải game</h1><div id="bar"><i></i></div><span id="msg"></span><button id="again" hidden>Tải tiếp</button></div></div>
  <aside id="tune"><h2>Chỉnh cảm giác</h2><p>Kéo là đổi ngay trong game. Ưng rồi thì chép các số gửi lại cho em.</p><div id="s"></div><div class="row"><button id="copy">Chép số</button><button id="reset">Về mặc định</button><button id="shut">Đóng</button></div></aside>
 </main>
-<script src="game11/web.loader.js"></script>
+<script src="game12/web.loader.js"></script>
 <script>{
 const $=i=>document.getElementById(i),D=[['steer','Độ nhạy lái',.8,2.6,.1,1.5],['flow','Tốc độ sông',4,9,.5,6],['curve','Độ cong của đường',0,1,.05,.5],['hitEvery','Giây giữa hai nhát chém',.35,1.1,.01,.62],['hitStop','Khựng khi trúng đòn',0,.14,.01,.05],['dashReach','Độ xa của lướt',2,5.5,.1,3.4],['foes','Số quái',.5,2,.1,1]];
 let u=null,V={};try{V=JSON.parse(localStorage.getItem('tune')||'{}')}catch{}
@@ -50,8 +50,8 @@ $('open').onclick=()=>$('tune').classList.add('on');$('shut').onclick=()=>$('tun
 const fail=m=>{$('load').querySelector('h1').textContent='Không mở được game';$('msg').textContent=m};
 // The two big files are packed (gzip, in small parts).
 // Three parts travel at a time; a part that breaks off is asked for again, and finished parts are kept, so nothing is fetched twice.
-const DIR='game11/',net=window.fetch.bind(window),big={[DIR+'web.data']:[/*data*/31/**/,'application/octet-stream'],[DIR+'web.wasm']:[/*wasm*/4/**/,'application/wasm']},wait=ms=>new Promise(r=>setTimeout(r,ms));
-const list=Object.keys(big).flatMap(k=>Array.from({length:big[k][0]},(_,i)=>k+'.'+i+'.bin')),done={},bytes={},TOTAL=/*total*/102403125/**/;let shelf=null;
+const DIR='game12/',net=window.fetch.bind(window),big={[DIR+'web.data']:[/*data*/31/**/,'application/octet-stream'],[DIR+'web.wasm']:[/*wasm*/4/**/,'application/wasm']},wait=ms=>new Promise(r=>setTimeout(r,ms));
+const list=Object.keys(big).flatMap(k=>Array.from({length:big[k][0]},(_,i)=>k+'.'+i+'.bin')),done={},bytes={},TOTAL=/*total*/102730898/**/;let shelf=null;
 const tell=t=>{const n=Object.values(bytes).reduce((a,b)=>a+b,0);$('bar').firstChild.style.width=Math.min(90,n/TOTAL*90)+'%';$('msg').textContent=t||'Đã tải '+(n/1e6|0)+' trên '+Math.round(TOTAL/1e6)+' MB'};
 async function pull(u){const stop=new AbortController();let t;const alive=()=>{clearTimeout(t);t=setTimeout(()=>stop.abort(),25000)};
  try{alive();const kept=shelf&&await shelf.match(u).catch(()=>null),r=kept||await net(u,{signal:stop.signal});if(!r.ok)throw Error('mã '+r.status);
